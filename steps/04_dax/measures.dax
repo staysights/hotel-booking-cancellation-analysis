@@ -1,0 +1,27 @@
+// Power BI measures for Fact_Bookings. Existing ones: Total Bookings, Canceled Bookings, Cancellation Rate, Average ADR, Total Nights.
+// ADD the rest below (New measure). Table names follow your model: Fact_Bookings, Dim_Date, Dim_Country.
+
+Booked Revenue =
+SUMX ( 'Fact_Bookings', 'Fact_Bookings'[adr] * ( 'Fact_Bookings'[stays_in_weekend_nights] + 'Fact_Bookings'[stays_in_week_nights] ) )
+
+Realized Revenue =                                   // expected total: 22,967,048
+CALCULATE ( [Booked Revenue], 'Fact_Bookings'[is_canceled] = 0 )
+
+Lost Revenue =                                       // expected total: 11,478,035 (potential, rooms may be resold)
+CALCULATE ( [Booked Revenue], 'Fact_Bookings'[is_canceled] = 1 )
+
+Lost Revenue % = DIVIDE ( [Lost Revenue], [Booked Revenue] )   // expected 33.3%
+
+Revenue MoM % =
+VAR cur  = [Realized Revenue]
+VAR prev = CALCULATE ( [Realized Revenue], DATEADD ( 'Dim_Date'[Date], -1, MONTH ) )
+RETURN DIVIDE ( cur - prev, prev )
+
+YTD Revenue = TOTALYTD ( [Realized Revenue], 'Dim_Date'[Date] )
+
+Revenue per Night = DIVIDE ( [Realized Revenue], CALCULATE ( [Total Nights], 'Fact_Bookings'[is_canceled] = 0 ) )   // expected 104
+
+Country Rank = RANKX ( ALL ( 'Dim_Country'[country] ), [Total Bookings], , DESC )
+
+Long Lead Cancel Rate =                              // bookings made 90+ days ahead; expected 36.9%
+CALCULATE ( [Cancellation Rate], 'Fact_Bookings'[lead_time] > 90 )
