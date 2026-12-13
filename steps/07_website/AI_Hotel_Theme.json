@@ -1,0 +1,72 @@
+{
+  "name": "AI Hotel Analysis",
+  "dataColors": [
+    "#4B6382",
+    "#9A694E",
+    "#A4B5C4",
+    "#E3C39D",
+    "#071739",
+    "#A68868",
+    "#16A34A",
+    "#D97706",
+    "#DC2626"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#071739",
+  "tableAccent": "#071739",
+  "good": "#16A34A",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "maximum": "#071739",
+  "center": "#E3C39D",
+  "minimum": "#CDD5DB",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#071739"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4B6382"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#071739"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#071739"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#CDD5DB"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
